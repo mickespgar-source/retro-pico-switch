@@ -62,7 +62,7 @@ void N64Controller::getSwitchReport(SwitchReport *switchReport) {
   switchReport->buttons[1] =
       (N64_MASK_RESET & _controllerState[1] ? SWITCH_MASK_HOME : 0) |
       (N64_MASK_START & _controllerState[0] ? SWITCH_MASK_PLUS : 0) |
-      ((N64_MASK_L  & _controllerState[1] - N64_MASK_R & _controllerState[1]) & (N64_MASK_Z & _controllerState[0]) ? SWITCH_MASK_MINUS : 0);
+      ((N64_MASK_L & _controllerState[1]) && (N64_MASK_R & _controllerState[1]) && (N64_MASK_Z & _controllerState[0]) ? SWITCH_MASK_MINUS : 0);
 
   switchReport->buttons[2] = 0x00;
   switch (N64_MASK_DPAD & _controllerState[0]) {
@@ -181,3 +181,4 @@ uint16_t N64Controller::convertToSwitchJoystick(int8_t axisPos, double *minAxis,
   double scaledAxisPos = getScaledAnalogAxis(unscaledAxisPos, minAxis, maxAxis);
   return scaledAxisPos * SWITCH_JOYSTICK_MID + SWITCH_JOYSTICK_MID + 1;
 }
+
